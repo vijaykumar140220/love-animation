@@ -2,195 +2,85 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg-1: #07030a;
+  --bg-2: #130713;
+  --pink: #ff9fcb;
+  --pink-soft: #ffd3ea;
+  --glow: rgba(255, 111, 176, 0.55);
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(circle at top, rgba(255, 128, 176, 0.22), transparent 35%),
-    radial-gradient(circle at bottom, rgba(255, 80, 120, 0.14), transparent 35%),
-    linear-gradient(180deg, #050508 0%, #120912 55%, #050508 100%);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  color: #fff;
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 130, 182, 0.2),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 82%,
+      rgba(255, 88, 140, 0.12),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 180, 220, 0.08),
+      transparent 18%
+    ),
+    linear-gradient(180deg, var(--bg-2), var(--bg-1) 60%, #040206);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
 }
 
 #ui {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
 }
 
-#ui .love {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  --i: 1;
-  --size: min(90vw, 450px);
+#heartArt {
+  width: min(92vw, 820px);
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(255, 175, 215, 0.32))
+    drop-shadow(0 0 34px var(--glow));
 }
 
-#ui .love_word {
-  color: #ffd1e4;
-  font-size: clamp(1rem, 2.6vw, 1.45rem);
+.glow-text {
+  fill: var(--pink-soft);
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  text-shadow:
-    0 0 8px rgba(255, 255, 255, 0.92),
-    0 0 20px rgba(255, 104, 162, 0.7),
-    0 0 36px rgba(255, 104, 162, 0.45);
-  transform: translateY(-100%) rotate(-30deg);
-  user-select: none;
+  letter-spacing: 1.6px;
+  text-transform: none;
 }
 
-#ui .love_horizontal {
-  animation: horizontal 10s infinite alternate ease-in-out;
-  animation-delay: calc(var(--i) * -300ms);
+.accent-text {
+  fill: var(--pink);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-#ui .love_vertical {
-  animation: vertical 20s infinite linear;
-  animation-delay: calc(var(--i) * -300ms);
-}
-
-@keyframes horizontal {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(min(45vw, 450px)));
-  }
-}
-
-@keyframes vertical {
-  0% {
-    transform: translateY(180px);
-  }
-
-  10% {
-    transform: translateY(45px);
-  }
-
-  15% {
-    transform: translateY(4.5px);
-  }
-
-  18% {
-    transform: translateY(0);
-  }
-
-  20% {
-    transform: translateY(4.5px);
-  }
-
-  22% {
-    transform: translateY(34.61538px);
-  }
-
-  24% {
-    transform: translateY(64.28571px);
-  }
-
-  25% {
-    transform: translateY(112.5px);
-  }
-
-  26% {
-    transform: translateY(64.28571px);
-  }
-
-  28% {
-    transform: translateY(34.61538px);
-  }
-
-  30% {
-    transform: translateY(4.5px);
-  }
-
-  32% {
-    transform: translateY(0);
-  }
-
-  35% {
-    transform: translateY(4.5px);
-  }
-
-  40% {
-    transform: translateY(45px);
-  }
-
-  50% {
-    transform: translateY(180px);
-  }
-
-  71% {
-    transform: translateY(428.57143px);
-  }
-
-  72.5% {
-    transform: translateY(441.17647px);
-  }
-
-  75% {
-    transform: translateY(450px);
-  }
-
-  77.5% {
-    transform: translateY(441.17647px);
-  }
-
-  79% {
-    transform: translateY(428.57143px);
-  }
-
-  100% {
-    transform: translateY(180px);
-  }
+.ring {
+  fill: none;
+  stroke: rgba(255, 160, 205, 0.16);
+  stroke-width: 2;
 }
 
 @media (max-width: 640px) {
-  #ui .love {
-    --size: min(96vw, 340px);
+  #heartArt {
+    width: min(98vw, 560px);
   }
 
-  #ui .love_word {
-    letter-spacing: 0.04em;
-    text-shadow:
-      0 0 6px rgba(255, 255, 255, 0.9),
-      0 0 16px rgba(255, 104, 162, 0.7),
-      0 0 28px rgba(255, 104, 162, 0.45);
+  .glow-text {
+    font-size: 22px;
+    letter-spacing: 1px;
   }
 
-  @keyframes horizontal {
-    from {
-      transform: translateX(0);
-    }
-
-    to {
-      transform: translateX(28vw);
-    }
-  }
-
-  @keyframes vertical {
-    0% {
-      transform: translateY(120px);
-    }
-
-    20% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(120px);
-    }
-
-    75% {
-      transform: translateY(260px);
-    }
-
-    100% {
-      transform: translateY(120px);
-    }
+  .accent-text {
+    font-size: 25px;
+    letter-spacing: 1.2px;
   }
 }

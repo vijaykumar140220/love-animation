@@ -1,26 +1,46 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
-  background: #000;
+  background:
+    radial-gradient(circle at top, rgba(255, 128, 176, 0.22), transparent 35%),
+    radial-gradient(circle at bottom, rgba(255, 80, 120, 0.14), transparent 35%),
+    linear-gradient(180deg, #050508 0%, #120912 55%, #050508 100%);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
 }
 
 #ui .love {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin: -225px 0 0 -225px;
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
   --i: 1;
+  --size: min(90vw, 450px);
 }
 
 #ui .love_word {
-  color: #ea80b0;
-  font-size: 1.4rem;
-  letter-spacing: 2px;
+  color: #ffd1e4;
+  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
   white-space: nowrap;
-  text-shadow: 0 0 10px #fff;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.92),
+    0 0 20px rgba(255, 104, 162, 0.7),
+    0 0 36px rgba(255, 104, 162, 0.45);
   transform: translateY(-100%) rotate(-30deg);
+  user-select: none;
 }
 
 #ui .love_horizontal {
@@ -39,7 +59,7 @@ body {
   }
 
   to {
-    transform: translateX(450px);
+    transform: translateX(calc(min(45vw, 450px)));
   }
 }
 
@@ -126,5 +146,51 @@ body {
 
   100% {
     transform: translateY(180px);
+  }
+}
+
+@media (max-width: 640px) {
+  #ui .love {
+    --size: min(96vw, 340px);
+  }
+
+  #ui .love_word {
+    letter-spacing: 0.04em;
+    text-shadow:
+      0 0 6px rgba(255, 255, 255, 0.9),
+      0 0 16px rgba(255, 104, 162, 0.7),
+      0 0 28px rgba(255, 104, 162, 0.45);
+  }
+
+  @keyframes horizontal {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(28vw);
+    }
+  }
+
+  @keyframes vertical {
+    0% {
+      transform: translateY(120px);
+    }
+
+    20% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(120px);
+    }
+
+    75% {
+      transform: translateY(260px);
+    }
+
+    100% {
+      transform: translateY(120px);
+    }
   }
 }
